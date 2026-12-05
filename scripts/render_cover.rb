@@ -16,7 +16,7 @@ ATTRIBUTE_TO_PLACEHOLDER = {
 }.freeze
 
 def read_adoc_attributes(path)
-  attributes = Asciidoctor.load_file(path, safe: :safe, parse_header_only: true).attributes
+  attributes = Asciidoctor.load_file(path, safe: :unsafe, parse_header_only: true).attributes
   attributes["date"] = attributes.fetch("date", attributes.fetch("revdate", ""))
   attributes["revision"] = attributes.fetch("revision", attributes.fetch("revnumber", ""))
   attributes
