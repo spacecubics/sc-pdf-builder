@@ -38,6 +38,7 @@ ASCIIDOCTOR_PDF := asciidoctor-pdf
 RUBY            := ruby
 EXTENSION       := scripts/asciidoctor_extensions/small_element.rb
 KINSOKU_EXT     := scripts/asciidoctor_extensions/japanese_line_wrap.rb
+TABLE_SPLIT_ROWSPAN_EXT := scripts/asciidoctor_extensions/table_split_rowspan.rb
 DRAFT_EXTENSION := scripts/asciidoctor_extensions/draft_watermark.rb
 D2_EXTENSION    := scripts/asciidoctor_extensions/d2.rb
 THEMES_DIR      := themes
@@ -56,7 +57,7 @@ STANDARD_THEME := $(THEMES_DIR)/$(THEME)-theme.yml
 PRINT_THEME    := $(THEMES_DIR)/$(THEME)-print-theme.yml
 
 PDF_ASSETS := $(shell test -d "$(IMAGES_DIR)" && find "$(IMAGES_DIR)" -type f -print) \
-	scripts/render_cover.rb $(EXTENSION) $(KINSOKU_EXT) $(DRAFT_EXTENSION) $(D2_EXTENSION) pdf.mk
+	scripts/render_cover.rb $(EXTENSION) $(KINSOKU_EXT) $(TABLE_SPLIT_ROWSPAN_EXT) $(DRAFT_EXTENSION) $(D2_EXTENSION) pdf.mk
 
 .NOTPARALLEL:
 .PHONY: all pdf standard pdf-print clean FORCE
@@ -105,6 +106,7 @@ $(STANDARD_PDF): $(ADOC_FILES) $(STANDARD_RENDERED_COVER) $(STANDARD_THEME) \
 	$(QUIET_GEN) $(ASCIIDOCTOR_PDF) \
 	  -r ./$(EXTENSION) \
 	  -r ./$(KINSOKU_EXT) \
+	  -r ./$(TABLE_SPLIT_ROWSPAN_EXT) \
 	  $(DRAFT_OPTION) \
 	  -r ./$(D2_EXTENSION) \
 	  -r asciidoctor-mathematical \
@@ -127,6 +129,7 @@ $(PRINT_PDF): $(ADOC_FILES) $(PRINT_RENDERED_COVER) $(STANDARD_THEME) \
 	$(QUIET_GEN) $(ASCIIDOCTOR_PDF) \
 	  -r ./$(EXTENSION) \
 	  -r ./$(KINSOKU_EXT) \
+	  -r ./$(TABLE_SPLIT_ROWSPAN_EXT) \
 	  $(DRAFT_OPTION) \
 	  -r ./$(D2_EXTENSION) \
 	  -r asciidoctor-mathematical \
