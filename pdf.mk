@@ -55,7 +55,7 @@ PRINT_RENDERED_COVER    := $(BUILD_DIR)/cover-print.svg
 STANDARD_THEME := $(THEMES_DIR)/$(THEME)-theme.yml
 PRINT_THEME    := $(THEMES_DIR)/$(THEME)-print-theme.yml
 
-PDF_ASSETS := $(shell find "$(IMAGES_DIR)" -type f -print) \
+PDF_ASSETS := $(shell test -d "$(IMAGES_DIR)" && find "$(IMAGES_DIR)" -type f -print) \
 	scripts/render_cover.rb $(EXTENSION) $(KINSOKU_EXT) $(DRAFT_EXTENSION) $(D2_EXTENSION) pdf.mk
 
 .NOTPARALLEL:

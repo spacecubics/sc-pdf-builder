@@ -8,6 +8,22 @@ Use them as they are, or adapt them to the requirements of your document.
 The template produces a standard PDF and a print-friendly PDF whose cover
 uses less solid-color fill.
 
+## Build a document without cloning the builder
+
+With [Nix](https://nixos.org/download/) and flakes enabled, run either
+command from the root of your document repository:
+
+```sh
+nix run github:spacecubics/sc-pdf-builder -- src/index.adoc
+nix run github:spacecubics/sc-pdf-builder -- --print src/index.adoc
+```
+
+> [!NOTE]
+> The builder reads images from `./images` and writes `./build/<name>.pdf`
+> or `./build/<name>-print.pdf` using the input file’s base name.
+> Paths are relative to the current directory. Avoid spaces and Make special
+> characters. Nix downloads the builder and its dependencies on first use.
+
 ## Build with Nix
 
 1. Install [Nix](https://nixos.org/download/) with flakes enabled.

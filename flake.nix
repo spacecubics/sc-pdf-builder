@@ -89,6 +89,36 @@
           env = environment system;
         in
         {
+          default = env.pkgs.writeShellApplication {
+            name = "sc-pdf-builder";
+            runtimeInputs = with env.pkgs; [
+              env.gems
+              env.gems.wrappedRuby
+              gnumake
+              coreutils
+              findutils
+              diffutils
+              git
+              d2
+            ];
+            runtimeEnv = env.fontSettings;
+            text = ''
+              target=pdf
+              if [[ "''${1-}" == --print ]]; then
+                target=pdf-print
+                shift
+              fi
+              if [[ $# != 1 || $1 != *.adoc || ! -f $1 ]]; then
+                echo "Usage: sc-pdf-builder [--print] FILE.adoc" >&2
+                exit 2
+              fi
+
+              # Store files have normalized timestamps. Rebuild on builder updates too.
+              exec make --no-print-directory -B -C ${./.} -f pdf.mk "$target" \
+                ADOC_SOURCE="$(realpath -- "$1")" IMAGES_DIR="$PWD/images" \
+                BUILD_DIR="$PWD/build" OUTPUT="$(basename -- "$1" .adoc)"
+            '';
+          };
           inherit (env) fonts gems;
           inherit (env.pkgs) bundix;
         }
