@@ -490,8 +490,9 @@ Build the sample to check document integration with the actual PDF renderer:
 bundle exec make pdf pdf-print
 ```
 
-Run the Japanese line-wrap tests from the builder directory:
+Run the Japanese line-wrap and rowspan splitting tests from the builder directory:
 
 ```sh
 bundle exec ruby test/japanese_line_wrap_test.rb
+bundle exec ruby test/table_split_rowspan_test.rb
 ```

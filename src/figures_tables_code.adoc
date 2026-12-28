@@ -218,6 +218,44 @@ image::sc-logo-ffffff-414551.svg[Space Cubics logo,pdfwidth=45mm,align=center]
 |Sensor interface
 |===
 
+==== Split Vertically Spanned Cells and Repeat Labels Across Pages
+
+縦結合したセルがページをまたぐ表では、`split-rowspan` ロールを指定すると、
+行の境界で結合セルを分割し、分割先のページにもラベルを表示できます。
+ラベルはグループの先頭に一度だけ記載し、`.結合する行数+|` でグループ全体の行数を指定します。
+`options="header"` を併用すると、列見出しも各ページに表示されます。
+
+[source,asciidoc]
+....
+.Signals grouped by bank
+[cols="1,2",options="header",role="split-rowspan"]
+|===
+|Group |Signal
+
+.3+|Bank 703
+|Signal A
+|Signal B
+|Signal C
+|===
+....
+
+実際の表示は次のとおりです。この例は1ページに収まるため、ラベルは一度だけ表示されます。
+
+.Signals grouped by bank
+[cols="1,2",options="header",role="split-rowspan"]
+|===
+|Group |Signal
+
+.3+|Bank 703
+|Signal A
+|Signal B
+|Signal C
+|===
+
+ページをまたぐ場合は、各行の高さとページの空き領域に合わせて分割位置が決まります。
+空のセルにはラベルを補完しません。各行とラベルは、それぞれ1ページに収まる必要があります。
+ロールを指定しない表は通常の改ページ処理で表示されます。
+
 <<<
 
 ==== Special Table Font Sizes
